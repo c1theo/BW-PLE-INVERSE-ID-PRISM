@@ -1,0 +1,1976 @@
+{
+  "benchmark": "BW-PLE-INVERSE-ID-PRISM",
+  "method": "OP-22B-Mondrian-InverseID",
+  "n_branches": 12,
+  "n_fwd_train": 80,
+  "n_inv_train": 80,
+  "n_cal_per_branch_noise": 40,
+  "n_test_per_branch_noise": 20,
+  "noise_levels": [
+    0.02,
+    0.05
+  ],
+  "total_unseen_tasks_per_model": 480,
+  "total_evaluations": 3840,
+  "runtime_seconds": 667.5813459999627,
+  "cloud_spend_usd": 0.0,
+  "live_corruption_max_drift": 0.0,
+  "physics_verification": {
+    "Struct_Buckling_BoxBeam": {
+      "branch": "Structural",
+      "critical": "lower",
+      "unit": "kN",
+      "y_hf": 548.9913799508047,
+      "y_coarse": 722.0038813999244,
+      "cost_canonical": 99.93108903508774,
+      "coarse_err_pct": 31.514611661957858,
+      "conservation_err": 1.2913288946815196e-11,
+      "hf_ms": 1.226700027473271,
+      "passed_1e8": true,
+      "diag": {
+        "P_E_kN": 603.4575826821458,
+        "P_loc_kN": 4413.897232737849
+      }
+    },
+    "Aero_Fanno_StagLoss": {
+      "branch": "Aero/CFD",
+      "critical": "upper",
+      "unit": "kPa",
+      "y_hf": 204.86019578097535,
+      "y_coarse": 31.544848623426216,
+      "cost_canonical": 171.42157310809327,
+      "coarse_err_pct": 84.601767804053,
+      "conservation_err": 7.766470828453368e-16,
+      "hf_ms": 0.07890001870691776,
+      "passed_1e8": true,
+      "diag": {
+        "M_e": 1.5599703123278674,
+        "p0_rat": 0.6848304680292687
+      }
+    },
+    "Chem_CSTR_ExothermicHotspot": {
+      "branch": "Chemical",
+      "critical": "upper",
+      "unit": "K",
+      "y_hf": 342.7187015733236,
+      "y_coarse": 363.92096934025335,
+      "cost_canonical": 157.98380386480002,
+      "coarse_err_pct": 6.186492791200543,
+      "conservation_err": 1.4654006076792915e-13,
+      "hf_ms": 0.555099977646023,
+      "passed_1e8": true,
+      "diag": {
+        "X_conv": 0.28891298009931077,
+        "eta": 0.5551512928152004
+      }
+    },
+    "EM_Waveguide_StopbandAtten": {
+      "branch": "Electromagnetics",
+      "critical": "lower",
+      "unit": "dB",
+      "y_hf": 18.600991284506648,
+      "y_coarse": 12.518416120198609,
+      "cost_canonical": 152.98664731156418,
+      "coarse_err_pct": 32.70027425567587,
+      "conservation_err": 7.105427357601002e-15,
+      "hf_ms": 2.4355999776162207,
+      "passed_1e8": true,
+      "diag": {
+        "att_mean_dB": 21.21809891092172
+      }
+    },
+    "Nuclear_Slab_PowerPeaking": {
+      "branch": "Nuclear/Plasma",
+      "critical": "upper",
+      "unit": "-",
+      "y_hf": 1.1621183671835627,
+      "y_coarse": 1.4259790750758534,
+      "cost_canonical": 171.344788145733,
+      "coarse_err_pct": 22.705149091806117,
+      "conservation_err": 2.1485996947696305e-13,
+      "hf_ms": 14.102499990258366,
+      "passed_1e8": true,
+      "diag": {
+        "k_eff": 1.2401861682219453
+      }
+    },
+    "Space_TPS_BondlineTemp": {
+      "branch": "Aerospace/Space",
+      "critical": "upper",
+      "unit": "K",
+      "y_hf": 894.4881348494268,
+      "y_coarse": 472.18928333260703,
+      "cost_canonical": 65.98222998916052,
+      "coarse_err_pct": 47.21123009506518,
+      "conservation_err": 5.148711134321493e-12,
+      "hf_ms": 24.309399945195764,
+      "passed_1e8": true,
+      "diag": {
+        "T_surf_end_K": 922.6203804415183
+      }
+    },
+    "Geo_Slope_FactorOfSafety": {
+      "branch": "Geoseismic",
+      "critical": "lower",
+      "unit": "-",
+      "y_hf": 1.4117598275644951,
+      "y_coarse": 1.052358748049917,
+      "cost_canonical": 406.6912584841908,
+      "coarse_err_pct": 25.45766443394276,
+      "conservation_err": 1.57282138639752e-16,
+      "hf_ms": 0.401899975258857,
+      "passed_1e8": true,
+      "diag": {
+        "M_drv_kNm": 97782.19549841067
+      }
+    },
+    "Robo_Actuator_WindingTemp": {
+      "branch": "Robotics/Mechatr",
+      "critical": "upper",
+      "unit": "C",
+      "y_hf": 51.807531868443434,
+      "y_coarse": 43.971701981246326,
+      "cost_canonical": 92.75555492169859,
+      "coarse_err_pct": 15.124885522620316,
+      "conservation_err": 2.0295760864490803e-15,
+      "hf_ms": 0.24560000747442245,
+      "passed_1e8": true,
+      "diag": {
+        "P_tot_W": 18.817561116383192
+      }
+    },
+    "Mat_Fatigue_CrackLife": {
+      "branch": "Materials/Fract",
+      "critical": "lower",
+      "unit": "kcyc",
+      "y_hf": 1751.6088578346075,
+      "y_coarse": 320.2695885603663,
+      "cost_canonical": 232.61661291812936,
+      "coarse_err_pct": 81.71569028508492,
+      "conservation_err": 4.6789205363735774e-14,
+      "hf_ms": 3.4783000010065734,
+      "passed_1e8": true,
+      "diag": {
+        "a_c_mm": 39.060027215055705
+      }
+    },
+    "AcoustOpt_Bragg_Isolation": {
+      "branch": "Acoustics/Optics",
+      "critical": "lower",
+      "unit": "dB",
+      "y_hf": 36.40964679000771,
+      "y_coarse": 34.56461951595068,
+      "cost_canonical": 163.98249095935617,
+      "coarse_err_pct": 5.067413272911458,
+      "conservation_err": 5.684341886080802e-14,
+      "hf_ms": 4.766300029587001,
+      "passed_1e8": true,
+      "diag": {
+        "N_pairs": 11
+      }
+    },
+    "Echem_PEM_FuelCellVoltage": {
+      "branch": "Electrochem/Bio",
+      "critical": "lower",
+      "unit": "V",
+      "y_hf": 0.42570445029493953,
+      "y_coarse": 0.4389734922678813,
+      "cost_canonical": 217.48131868131867,
+      "coarse_err_pct": 3.1169610662394094,
+      "conservation_err": 1.5875013473088896e-13,
+      "hf_ms": 12.218000018037856,
+      "passed_1e8": true,
+      "diag": {
+        "eta_0_V": 0.6746615860101388
+      }
+    },
+    "Therm_PinFin_JunctionTemp": {
+      "branch": "Thermal/Energy",
+      "critical": "upper",
+      "unit": "C",
+      "y_hf": 81.01660238605874,
+      "y_coarse": 83.01508334380048,
+      "cost_canonical": 133.5679721376263,
+      "coarse_err_pct": 2.4667548365193417,
+      "conservation_err": 1.5158245029548804e-14,
+      "hf_ms": 19.763599964790046,
+      "passed_1e8": true,
+      "diag": {
+        "T_base_C": 66.31660238605873,
+        "T_tip_C": 52.5990425830051
+      }
+    }
+  },
+  "macro_leaderboard_480": {
+    "BW_PLE_INVERSE_ID_PRISM": {
+      "macro_nrmse": 0.3720906702442912,
+      "macro_mape_pct": 7.869996662715486,
+      "pooled_p95_pct": 33.9166552660328,
+      "global_cov_pct": 91.45833333333333,
+      "mean_norm_width_pct": 29.957195741245723,
+      "mean_winkler90_pct": 39.47926044881349
+    },
+    "Abl_NoConformal_Inv": {
+      "macro_nrmse": 0.3720906702442912,
+      "macro_mape_pct": 7.869996662715486,
+      "pooled_p95_pct": 33.9166552660328,
+      "global_cov_pct": 87.5,
+      "mean_norm_width_pct": 23.61040981432417,
+      "mean_winkler90_pct": 43.09920555057943
+    },
+    "Abl_NoPhysicsAnchor_Inv": {
+      "macro_nrmse": 0.446396229657487,
+      "macro_mape_pct": 9.733795477995105,
+      "pooled_p95_pct": 46.30946628229049,
+      "global_cov_pct": 91.04166666666667,
+      "mean_norm_width_pct": 34.904472795364256,
+      "mean_winkler90_pct": 43.6795454094294
+    },
+    "Coarse_Physics_GN": {
+      "macro_nrmse": 1.3513135851962457,
+      "macro_mape_pct": 34.28989870123498,
+      "pooled_p95_pct": 95.69682587025703,
+      "global_cov_pct": 90.0,
+      "mean_norm_width_pct": 64.20558074001994,
+      "mean_winkler90_pct": 72.1010177472834
+    },
+    "Direct_Inverse_GPR": {
+      "macro_nrmse": 0.5792164063586649,
+      "macro_mape_pct": 13.563301465879634,
+      "pooled_p95_pct": 44.80043950481401,
+      "global_cov_pct": 92.5,
+      "mean_norm_width_pct": 47.030403094096336,
+      "mean_winkler90_pct": 55.78200965813465
+    },
+    "Direct_Inverse_CatBoost": {
+      "macro_nrmse": 0.7550920175250432,
+      "macro_mape_pct": 17.718601383666176,
+      "pooled_p95_pct": 59.910533479851544,
+      "global_cov_pct": 88.75,
+      "mean_norm_width_pct": 59.479962208971436,
+      "mean_winkler90_pct": 75.42577156587781
+    },
+    "Direct_Inverse_LightGBM": {
+      "macro_nrmse": 0.7678209750138635,
+      "macro_mape_pct": 17.689100650698304,
+      "pooled_p95_pct": 57.65899455234982,
+      "global_cov_pct": 86.875,
+      "mean_norm_width_pct": 58.90794625363516,
+      "mean_winkler90_pct": 78.19733840928113
+    },
+    "Direct_Inverse_MLP": {
+      "macro_nrmse": 1.0040997203320658,
+      "macro_mape_pct": 22.29236494528739,
+      "pooled_p95_pct": 64.77348113186676,
+      "global_cov_pct": 90.20833333333333,
+      "mean_norm_width_pct": 66.70277615468201,
+      "mean_winkler90_pct": 88.67865321780766
+    }
+  },
+  "macro_noise_2pct_240": {
+    "BW_PLE_INVERSE_ID_PRISM": {
+      "macro_nrmse": 0.25874761923841255,
+      "macro_mape_pct": 5.795285523132381,
+      "pooled_p95_pct": 29.19370930259046,
+      "global_cov_pct": 93.75,
+      "mean_norm_width_pct": 22.37369306024132,
+      "mean_winkler90_pct": 25.415329065678698
+    },
+    "Abl_NoConformal_Inv": {
+      "macro_nrmse": 0.25874761923841255,
+      "macro_mape_pct": 5.795285523132381,
+      "pooled_p95_pct": 29.19370930259046,
+      "global_cov_pct": 90.83333333333333,
+      "mean_norm_width_pct": 19.175852795161514,
+      "mean_winkler90_pct": 24.804150387988063
+    },
+    "Abl_NoPhysicsAnchor_Inv": {
+      "macro_nrmse": 0.3418556685435384,
+      "macro_mape_pct": 7.822675175167955,
+      "pooled_p95_pct": 40.19111545656248,
+      "global_cov_pct": 90.41666666666667,
+      "mean_norm_width_pct": 27.2809531973458,
+      "mean_winkler90_pct": 31.951292176550627
+    },
+    "Coarse_Physics_GN": {
+      "macro_nrmse": 1.345916115061888,
+      "macro_mape_pct": 34.32166067551664,
+      "pooled_p95_pct": 91.01558398574811,
+      "global_cov_pct": 89.58333333333334,
+      "mean_norm_width_pct": 63.10419846113648,
+      "mean_winkler90_pct": 70.77078437698151
+    },
+    "Direct_Inverse_GPR": {
+      "macro_nrmse": 0.5407763014049504,
+      "macro_mape_pct": 12.361973456361426,
+      "pooled_p95_pct": 37.589452846807944,
+      "global_cov_pct": 94.16666666666667,
+      "mean_norm_width_pct": 43.810083192497835,
+      "mean_winkler90_pct": 49.862963575234204
+    },
+    "Direct_Inverse_CatBoost": {
+      "macro_nrmse": 0.7375264060901827,
+      "macro_mape_pct": 17.32563654073744,
+      "pooled_p95_pct": 54.59696410977559,
+      "global_cov_pct": 88.75,
+      "mean_norm_width_pct": 57.7723574735918,
+      "mean_winkler90_pct": 71.58609749868913
+    },
+    "Direct_Inverse_LightGBM": {
+      "macro_nrmse": 0.7814975510190937,
+      "macro_mape_pct": 17.416007955772976,
+      "pooled_p95_pct": 59.09281128209567,
+      "global_cov_pct": 85.0,
+      "mean_norm_width_pct": 57.70507186263452,
+      "mean_winkler90_pct": 82.32416152370263
+    },
+    "Direct_Inverse_MLP": {
+      "macro_nrmse": 1.0320628090382733,
+      "macro_mape_pct": 22.907695380591324,
+      "pooled_p95_pct": 68.2187347508152,
+      "global_cov_pct": 90.83333333333333,
+      "mean_norm_width_pct": 66.52190545573802,
+      "mean_winkler90_pct": 89.16394759864433
+    }
+  },
+  "macro_noise_5pct_240": {
+    "BW_PLE_INVERSE_ID_PRISM": {
+      "macro_nrmse": 0.4854337212501698,
+      "macro_mape_pct": 9.944707802298591,
+      "pooled_p95_pct": 35.787447588394876,
+      "global_cov_pct": 89.16666666666667,
+      "mean_norm_width_pct": 37.540698422250124,
+      "mean_winkler90_pct": 53.54319183194829
+    },
+    "Abl_NoConformal_Inv": {
+      "macro_nrmse": 0.4854337212501698,
+      "macro_mape_pct": 9.944707802298591,
+      "pooled_p95_pct": 35.787447588394876,
+      "global_cov_pct": 84.16666666666667,
+      "mean_norm_width_pct": 28.044966833486836,
+      "mean_winkler90_pct": 61.39426071317079
+    },
+    "Abl_NoPhysicsAnchor_Inv": {
+      "macro_nrmse": 0.5509367907714355,
+      "macro_mape_pct": 11.644915780822252,
+      "pooled_p95_pct": 52.2111928859625,
+      "global_cov_pct": 91.66666666666666,
+      "mean_norm_width_pct": 42.52799239338271,
+      "mean_winkler90_pct": 55.40779864230817
+    },
+    "Coarse_Physics_GN": {
+      "macro_nrmse": 1.356711055330603,
+      "macro_mape_pct": 34.258136726953325,
+      "pooled_p95_pct": 95.99299644384989,
+      "global_cov_pct": 90.41666666666667,
+      "mean_norm_width_pct": 65.3069630189034,
+      "mean_winkler90_pct": 73.43125111758528
+    },
+    "Direct_Inverse_GPR": {
+      "macro_nrmse": 0.6176565113123793,
+      "macro_mape_pct": 14.76462947539785,
+      "pooled_p95_pct": 45.14376626917894,
+      "global_cov_pct": 90.83333333333333,
+      "mean_norm_width_pct": 50.250722995694844,
+      "mean_winkler90_pct": 61.70105574103507
+    },
+    "Direct_Inverse_CatBoost": {
+      "macro_nrmse": 0.7726576289599035,
+      "macro_mape_pct": 18.111566226594906,
+      "pooled_p95_pct": 60.67256151385099,
+      "global_cov_pct": 88.75,
+      "mean_norm_width_pct": 61.187566944351055,
+      "mean_winkler90_pct": 79.26544563306648
+    },
+    "Direct_Inverse_LightGBM": {
+      "macro_nrmse": 0.7541443990086335,
+      "macro_mape_pct": 17.962193345623632,
+      "pooled_p95_pct": 54.68808422675644,
+      "global_cov_pct": 88.75,
+      "mean_norm_width_pct": 60.1108206446358,
+      "mean_winkler90_pct": 74.07051529485963
+    },
+    "Direct_Inverse_MLP": {
+      "macro_nrmse": 0.9761366316258586,
+      "macro_mape_pct": 21.677034509983454,
+      "pooled_p95_pct": 61.99257310484507,
+      "global_cov_pct": 89.58333333333334,
+      "mean_norm_width_pct": 66.883646853626,
+      "mean_winkler90_pct": 88.193358836971
+    }
+  },
+  "per_branch_noise": {
+    "Struct_Buckling_BoxBeam": {
+      "n02": {
+        "BW_PLE_INVERSE_ID_PRISM": {
+          "nrmse": 0.026119069306411186,
+          "mape_pct": 0.6041911359133261,
+          "cov_pct": 100.0,
+          "norm_width_pct": 3.2652992070387894,
+          "winkler90_pct": 3.2652992070387894
+        },
+        "Abl_NoConformal_Inv": {
+          "nrmse": 0.026119069306411186,
+          "mape_pct": 0.6041911359133261,
+          "cov_pct": 100.0,
+          "norm_width_pct": 3.7147539477847333,
+          "winkler90_pct": 3.7147539477847333
+        },
+        "Abl_NoPhysicsAnchor_Inv": {
+          "nrmse": 0.034635187702542626,
+          "mape_pct": 0.8079255179168096,
+          "cov_pct": 100.0,
+          "norm_width_pct": 4.854765093784422,
+          "winkler90_pct": 4.854765093784422
+        },
+        "Coarse_Physics_GN": {
+          "nrmse": 0.9887858522575317,
+          "mape_pct": 27.815159223209246,
+          "cov_pct": 75.0,
+          "norm_width_pct": 51.33648503956137,
+          "winkler90_pct": 60.837528330791336
+        },
+        "Direct_Inverse_GPR": {
+          "nrmse": 0.2426468221988342,
+          "mape_pct": 5.338955029439009,
+          "cov_pct": 85.0,
+          "norm_width_pct": 18.35460709933789,
+          "winkler90_pct": 27.776388921758432
+        },
+        "Direct_Inverse_CatBoost": {
+          "nrmse": 0.5646847622070028,
+          "mape_pct": 12.145070276201766,
+          "cov_pct": 80.0,
+          "norm_width_pct": 39.71113927973618,
+          "winkler90_pct": 66.99305628621963
+        },
+        "Direct_Inverse_LightGBM": {
+          "nrmse": 0.6943845152240794,
+          "mape_pct": 14.083326997598409,
+          "cov_pct": 65.0,
+          "norm_width_pct": 37.64816392403317,
+          "winkler90_pct": 96.66645514736587
+        },
+        "Direct_Inverse_MLP": {
+          "nrmse": 0.513227128822197,
+          "mape_pct": 11.062136523613276,
+          "cov_pct": 75.0,
+          "norm_width_pct": 33.46017770977861,
+          "winkler90_pct": 66.7409928881005
+        }
+      },
+      "n05": {
+        "BW_PLE_INVERSE_ID_PRISM": {
+          "nrmse": 0.12161082240945137,
+          "mape_pct": 2.3942490526972744,
+          "cov_pct": 85.0,
+          "norm_width_pct": 7.565096603105245,
+          "winkler90_pct": 13.727896750907162
+        },
+        "Abl_NoConformal_Inv": {
+          "nrmse": 0.12161082240945137,
+          "mape_pct": 2.3942490526972744,
+          "cov_pct": 85.0,
+          "norm_width_pct": 7.440486372538237,
+          "winkler90_pct": 13.782093894175745
+        },
+        "Abl_NoPhysicsAnchor_Inv": {
+          "nrmse": 0.11238451022785492,
+          "mape_pct": 2.3147532974363028,
+          "cov_pct": 90.0,
+          "norm_width_pct": 9.105134908877469,
+          "winkler90_pct": 12.930750887693273
+        },
+        "Coarse_Physics_GN": {
+          "nrmse": 1.0316598660018732,
+          "mape_pct": 28.419186489503883,
+          "cov_pct": 90.0,
+          "norm_width_pct": 55.20220657994087,
+          "winkler90_pct": 62.068286696202726
+        },
+        "Direct_Inverse_GPR": {
+          "nrmse": 0.2967024735390558,
+          "mape_pct": 6.930305907107832,
+          "cov_pct": 80.0,
+          "norm_width_pct": 18.286222440615933,
+          "winkler90_pct": 34.20707630294568
+        },
+        "Direct_Inverse_CatBoost": {
+          "nrmse": 0.6094374356536004,
+          "mape_pct": 12.807510588845917,
+          "cov_pct": 80.0,
+          "norm_width_pct": 36.84599843404507,
+          "winkler90_pct": 82.60382596905694
+        },
+        "Direct_Inverse_LightGBM": {
+          "nrmse": 0.6145376365694754,
+          "mape_pct": 11.972057920262783,
+          "cov_pct": 80.0,
+          "norm_width_pct": 34.65973481186414,
+          "winkler90_pct": 87.21038663342902
+        },
+        "Direct_Inverse_MLP": {
+          "nrmse": 0.5071711670861848,
+          "mape_pct": 11.037300091709671,
+          "cov_pct": 75.0,
+          "norm_width_pct": 30.479773555042705,
+          "winkler90_pct": 63.75303652104299
+        }
+      }
+    },
+    "Aero_Fanno_StagLoss": {
+      "n02": {
+        "BW_PLE_INVERSE_ID_PRISM": {
+          "nrmse": 0.3787209417162589,
+          "mape_pct": 7.245288832076742,
+          "cov_pct": 85.0,
+          "norm_width_pct": 47.062423779042874,
+          "winkler90_pct": 50.36554815369894
+        },
+        "Abl_NoConformal_Inv": {
+          "nrmse": 0.3787209417162589,
+          "mape_pct": 7.245288832076742,
+          "cov_pct": 70.0,
+          "norm_width_pct": 20.458329413171604,
+          "winkler90_pct": 56.52888623003931
+        },
+        "Abl_NoPhysicsAnchor_Inv": {
+          "nrmse": 1.0000071982102272,
+          "mape_pct": 24.323778096208063,
+          "cov_pct": 95.0,
+          "norm_width_pct": 80.93764934880492,
+          "winkler90_pct": 81.37683965206521
+        },
+        "Coarse_Physics_GN": {
+          "nrmse": 2.219171052873155,
+          "mape_pct": 60.46922479264186,
+          "cov_pct": 90.0,
+          "norm_width_pct": 84.00731013027576,
+          "winkler90_pct": 91.86180320929438
+        },
+        "Direct_Inverse_GPR": {
+          "nrmse": 0.8085607568390645,
+          "mape_pct": 18.623124383487816,
+          "cov_pct": 95.0,
+          "norm_width_pct": 66.77161986931333,
+          "winkler90_pct": 75.40204402201114
+        },
+        "Direct_Inverse_CatBoost": {
+          "nrmse": 0.9985963686651023,
+          "mape_pct": 22.710399682581453,
+          "cov_pct": 95.0,
+          "norm_width_pct": 80.29681682795224,
+          "winkler90_pct": 80.50889163165135
+        },
+        "Direct_Inverse_LightGBM": {
+          "nrmse": 1.000002454159184,
+          "mape_pct": 24.333451767092555,
+          "cov_pct": 95.0,
+          "norm_width_pct": 81.01719020669493,
+          "winkler90_pct": 81.37683965206521
+        },
+        "Direct_Inverse_MLP": {
+          "nrmse": 2.1274339058294074,
+          "mape_pct": 50.70922120237073,
+          "cov_pct": 95.0,
+          "norm_width_pct": 85.03145808249445,
+          "winkler90_pct": 86.92462065718163
+        }
+      },
+      "n05": {
+        "BW_PLE_INVERSE_ID_PRISM": {
+          "nrmse": 0.7888093392611296,
+          "mape_pct": 15.623663761721668,
+          "cov_pct": 90.0,
+          "norm_width_pct": 66.91594864931406,
+          "winkler90_pct": 83.5318811432605
+        },
+        "Abl_NoConformal_Inv": {
+          "nrmse": 0.7888093392611296,
+          "mape_pct": 15.623663761721668,
+          "cov_pct": 45.0,
+          "norm_width_pct": 27.015841555078023,
+          "winkler90_pct": 161.04919597492585
+        },
+        "Abl_NoPhysicsAnchor_Inv": {
+          "nrmse": 1.0000071982102272,
+          "mape_pct": 24.323778096208063,
+          "cov_pct": 95.0,
+          "norm_width_pct": 80.93764934880492,
+          "winkler90_pct": 81.37683965206521
+        },
+        "Coarse_Physics_GN": {
+          "nrmse": 2.219171052873155,
+          "mape_pct": 60.46922479264186,
+          "cov_pct": 90.0,
+          "norm_width_pct": 84.20949886887527,
+          "winkler90_pct": 92.1434719143173
+        },
+        "Direct_Inverse_GPR": {
+          "nrmse": 0.9024615292779856,
+          "mape_pct": 20.46794184119804,
+          "cov_pct": 95.0,
+          "norm_width_pct": 86.02370335414993,
+          "winkler90_pct": 86.10416601348184
+        },
+        "Direct_Inverse_CatBoost": {
+          "nrmse": 1.0231673570289002,
+          "mape_pct": 22.986312140984335,
+          "cov_pct": 95.0,
+          "norm_width_pct": 82.36694615253477,
+          "winkler90_pct": 83.47206098488273
+        },
+        "Direct_Inverse_LightGBM": {
+          "nrmse": 1.000002454159184,
+          "mape_pct": 24.333451767092555,
+          "cov_pct": 95.0,
+          "norm_width_pct": 81.01719020669493,
+          "winkler90_pct": 81.37683965206521
+        },
+        "Direct_Inverse_MLP": {
+          "nrmse": 1.8481710973826038,
+          "mape_pct": 40.86528864301114,
+          "cov_pct": 80.0,
+          "norm_width_pct": 68.69291760384961,
+          "winkler90_pct": 101.59149950205688
+        }
+      }
+    },
+    "Chem_CSTR_ExothermicHotspot": {
+      "n02": {
+        "BW_PLE_INVERSE_ID_PRISM": {
+          "nrmse": 1.3064836506303534,
+          "mape_pct": 36.59834143874844,
+          "cov_pct": 95.0,
+          "norm_width_pct": 69.0878298034171,
+          "winkler90_pct": 81.94073713775332
+        },
+        "Abl_NoConformal_Inv": {
+          "nrmse": 1.3064836506303534,
+          "mape_pct": 36.59834143874844,
+          "cov_pct": 100.0,
+          "norm_width_pct": 85.10264829715894,
+          "winkler90_pct": 85.10264829715894
+        },
+        "Abl_NoPhysicsAnchor_Inv": {
+          "nrmse": 1.3346804312591396,
+          "mape_pct": 37.83332559484777,
+          "cov_pct": 95.0,
+          "norm_width_pct": 82.88999314717698,
+          "winkler90_pct": 93.41558403168636
+        },
+        "Coarse_Physics_GN": {
+          "nrmse": 2.151837324211825,
+          "mape_pct": 77.53430337830545,
+          "cov_pct": 95.0,
+          "norm_width_pct": 88.91000078469263,
+          "winkler90_pct": 92.42082611231564
+        },
+        "Direct_Inverse_GPR": {
+          "nrmse": 1.1209703380970486,
+          "mape_pct": 35.684902658066996,
+          "cov_pct": 90.0,
+          "norm_width_pct": 83.45940927154788,
+          "winkler90_pct": 91.8885406723725
+        },
+        "Direct_Inverse_CatBoost": {
+          "nrmse": 1.312070213965514,
+          "mape_pct": 42.63843520696324,
+          "cov_pct": 85.0,
+          "norm_width_pct": 87.19003441535108,
+          "winkler90_pct": 120.40377322428787
+        },
+        "Direct_Inverse_LightGBM": {
+          "nrmse": 1.3357584683274821,
+          "mape_pct": 41.636657430928786,
+          "cov_pct": 85.0,
+          "norm_width_pct": 88.31929310724061,
+          "winkler90_pct": 122.93818666772785
+        },
+        "Direct_Inverse_MLP": {
+          "nrmse": 1.354051157920771,
+          "mape_pct": 41.53684920686079,
+          "cov_pct": 90.0,
+          "norm_width_pct": 89.44796601330364,
+          "winkler90_pct": 104.08517681818299
+        }
+      },
+      "n05": {
+        "BW_PLE_INVERSE_ID_PRISM": {
+          "nrmse": 1.5862730159333536,
+          "mape_pct": 44.669224994670145,
+          "cov_pct": 90.0,
+          "norm_width_pct": 92.09260502703007,
+          "winkler90_pct": 97.78741721214409
+        },
+        "Abl_NoConformal_Inv": {
+          "nrmse": 1.5862730159333536,
+          "mape_pct": 44.669224994670145,
+          "cov_pct": 90.0,
+          "norm_width_pct": 89.53679538593502,
+          "winkler90_pct": 103.28547252588555
+        },
+        "Abl_NoPhysicsAnchor_Inv": {
+          "nrmse": 1.8463783785790397,
+          "mape_pct": 49.97089022424272,
+          "cov_pct": 90.0,
+          "norm_width_pct": 88.67445141747494,
+          "winkler90_pct": 95.42040099790802
+        },
+        "Coarse_Physics_GN": {
+          "nrmse": 2.049636926633548,
+          "mape_pct": 73.41481174357969,
+          "cov_pct": 95.0,
+          "norm_width_pct": 90.85186071037894,
+          "winkler90_pct": 94.36268603800194
+        },
+        "Direct_Inverse_GPR": {
+          "nrmse": 1.0951322892729858,
+          "mape_pct": 34.6195126726917,
+          "cov_pct": 90.0,
+          "norm_width_pct": 82.6487682110369,
+          "winkler90_pct": 116.12267489886288
+        },
+        "Direct_Inverse_CatBoost": {
+          "nrmse": 1.2302011843791485,
+          "mape_pct": 38.52936016401,
+          "cov_pct": 85.0,
+          "norm_width_pct": 88.10376727065693,
+          "winkler90_pct": 120.36282507512726
+        },
+        "Direct_Inverse_LightGBM": {
+          "nrmse": 1.2342548368284847,
+          "mape_pct": 39.10807234132847,
+          "cov_pct": 85.0,
+          "norm_width_pct": 89.15602243325596,
+          "winkler90_pct": 106.2608546492184
+        },
+        "Direct_Inverse_MLP": {
+          "nrmse": 1.3982102266033054,
+          "mape_pct": 44.39001804893916,
+          "cov_pct": 85.0,
+          "norm_width_pct": 86.30520874242868,
+          "winkler90_pct": 135.53495605713618
+        }
+      }
+    },
+    "EM_Waveguide_StopbandAtten": {
+      "n02": {
+        "BW_PLE_INVERSE_ID_PRISM": {
+          "nrmse": 0.2184633171334387,
+          "mape_pct": 3.913179605651855,
+          "cov_pct": 95.0,
+          "norm_width_pct": 40.88289379528271,
+          "winkler90_pct": 42.94066660086545
+        },
+        "Abl_NoConformal_Inv": {
+          "nrmse": 0.2184633171334387,
+          "mape_pct": 3.913179605651855,
+          "cov_pct": 90.0,
+          "norm_width_pct": 27.359500777380713,
+          "winkler90_pct": 31.482340301088097
+        },
+        "Abl_NoPhysicsAnchor_Inv": {
+          "nrmse": 0.3379946752982419,
+          "mape_pct": 6.81256450456456,
+          "cov_pct": 100.0,
+          "norm_width_pct": 39.36846308666661,
+          "winkler90_pct": 39.36846308666661
+        },
+        "Coarse_Physics_GN": {
+          "nrmse": 1.584667493179388,
+          "mape_pct": 31.917095531978223,
+          "cov_pct": 85.0,
+          "norm_width_pct": 59.95223409136534,
+          "winkler90_pct": 73.81439427812376
+        },
+        "Direct_Inverse_GPR": {
+          "nrmse": 0.7785476437453254,
+          "mape_pct": 18.470147978888598,
+          "cov_pct": 95.0,
+          "norm_width_pct": 59.98172151339253,
+          "winkler90_pct": 65.1779236091015
+        },
+        "Direct_Inverse_CatBoost": {
+          "nrmse": 0.7921190243048327,
+          "mape_pct": 18.596064746058833,
+          "cov_pct": 95.0,
+          "norm_width_pct": 79.13648143349306,
+          "winkler90_pct": 80.1479695748377
+        },
+        "Direct_Inverse_LightGBM": {
+          "nrmse": 0.7027103098590851,
+          "mape_pct": 15.483325671153548,
+          "cov_pct": 100.0,
+          "norm_width_pct": 77.69932098816021,
+          "winkler90_pct": 77.69932098816021
+        },
+        "Direct_Inverse_MLP": {
+          "nrmse": 0.8105616561085247,
+          "mape_pct": 17.530879545947908,
+          "cov_pct": 95.0,
+          "norm_width_pct": 77.00557405776676,
+          "winkler90_pct": 89.51564255920444
+        }
+      },
+      "n05": {
+        "BW_PLE_INVERSE_ID_PRISM": {
+          "nrmse": 0.22421843830019322,
+          "mape_pct": 4.540687083480368,
+          "cov_pct": 85.0,
+          "norm_width_pct": 30.040146172004178,
+          "winkler90_pct": 38.03158775045997
+        },
+        "Abl_NoConformal_Inv": {
+          "nrmse": 0.22421843830019322,
+          "mape_pct": 4.540687083480368,
+          "cov_pct": 85.0,
+          "norm_width_pct": 24.18664349957344,
+          "winkler90_pct": 36.2571458305943
+        },
+        "Abl_NoPhysicsAnchor_Inv": {
+          "nrmse": 0.3518963767302951,
+          "mape_pct": 7.2796412405370114,
+          "cov_pct": 100.0,
+          "norm_width_pct": 40.887755188303565,
+          "winkler90_pct": 40.887755188303565
+        },
+        "Coarse_Physics_GN": {
+          "nrmse": 1.5966021645749962,
+          "mape_pct": 32.13878813894953,
+          "cov_pct": 90.0,
+          "norm_width_pct": 60.37790145376785,
+          "winkler90_pct": 68.78767791255413
+        },
+        "Direct_Inverse_GPR": {
+          "nrmse": 0.78166749390592,
+          "mape_pct": 18.588474247786817,
+          "cov_pct": 85.0,
+          "norm_width_pct": 59.51424073837853,
+          "winkler90_pct": 62.32185122690191
+        },
+        "Direct_Inverse_CatBoost": {
+          "nrmse": 0.6768485321129257,
+          "mape_pct": 15.820555908235287,
+          "cov_pct": 100.0,
+          "norm_width_pct": 77.0064184771029,
+          "winkler90_pct": 77.0064184771029
+        },
+        "Direct_Inverse_LightGBM": {
+          "nrmse": 0.666025291860295,
+          "mape_pct": 15.792419202529828,
+          "cov_pct": 100.0,
+          "norm_width_pct": 78.64647505268312,
+          "winkler90_pct": 78.64647505268312
+        },
+        "Direct_Inverse_MLP": {
+          "nrmse": 0.8259016655754831,
+          "mape_pct": 17.9380720626086,
+          "cov_pct": 95.0,
+          "norm_width_pct": 78.05160696183349,
+          "winkler90_pct": 91.88405876670967
+        }
+      }
+    },
+    "Nuclear_Slab_PowerPeaking": {
+      "n02": {
+        "BW_PLE_INVERSE_ID_PRISM": {
+          "nrmse": 0.19118886724823528,
+          "mape_pct": 1.454373667086505,
+          "cov_pct": 95.0,
+          "norm_width_pct": 14.794573929628433,
+          "winkler90_pct": 19.162891868817482
+        },
+        "Abl_NoConformal_Inv": {
+          "nrmse": 0.19118886724823528,
+          "mape_pct": 1.454373667086505,
+          "cov_pct": 90.0,
+          "norm_width_pct": 12.342846132271514,
+          "winkler90_pct": 19.90370599506638
+        },
+        "Abl_NoPhysicsAnchor_Inv": {
+          "nrmse": 0.18930993969546683,
+          "mape_pct": 1.4375262619939686,
+          "cov_pct": 80.0,
+          "norm_width_pct": 9.562587594130033,
+          "winkler90_pct": 22.164820078725533
+        },
+        "Coarse_Physics_GN": {
+          "nrmse": 1.0000058673812118,
+          "mape_pct": 11.830255649583007,
+          "cov_pct": 90.0,
+          "norm_width_pct": 79.75991009228285,
+          "winkler90_pct": 82.77797822271914
+        },
+        "Direct_Inverse_GPR": {
+          "nrmse": 1.1445572398522275,
+          "mape_pct": 13.625737991511217,
+          "cov_pct": 85.0,
+          "norm_width_pct": 80.93415292432603,
+          "winkler90_pct": 106.0513268021285
+        },
+        "Direct_Inverse_CatBoost": {
+          "nrmse": 1.0957009752512583,
+          "mape_pct": 12.118601963400037,
+          "cov_pct": 80.0,
+          "norm_width_pct": 78.88860420477124,
+          "winkler90_pct": 99.43706131662981
+        },
+        "Direct_Inverse_LightGBM": {
+          "nrmse": 1.279228702487876,
+          "mape_pct": 13.684096692722772,
+          "cov_pct": 75.0,
+          "norm_width_pct": 77.56803254223735,
+          "winkler90_pct": 142.53376135089047
+        },
+        "Direct_Inverse_MLP": {
+          "nrmse": 1.4150059186890864,
+          "mape_pct": 14.047462431196465,
+          "cov_pct": 90.0,
+          "norm_width_pct": 85.9354075502369,
+          "winkler90_pct": 115.16652608162241
+        }
+      },
+      "n05": {
+        "BW_PLE_INVERSE_ID_PRISM": {
+          "nrmse": 0.8864475124951676,
+          "mape_pct": 5.847121568122468,
+          "cov_pct": 80.0,
+          "norm_width_pct": 49.68404954473232,
+          "winkler90_pct": 151.17868018162378
+        },
+        "Abl_NoConformal_Inv": {
+          "nrmse": 0.8864475124951676,
+          "mape_pct": 5.847121568122468,
+          "cov_pct": 70.0,
+          "norm_width_pct": 14.911351082544893,
+          "winkler90_pct": 189.34970770266708
+        },
+        "Abl_NoPhysicsAnchor_Inv": {
+          "nrmse": 0.8876531106261718,
+          "mape_pct": 5.889226727254372,
+          "cov_pct": 80.0,
+          "norm_width_pct": 45.48094798000563,
+          "winkler90_pct": 164.40043164738535
+        },
+        "Coarse_Physics_GN": {
+          "nrmse": 1.0000058673812118,
+          "mape_pct": 11.830255649583007,
+          "cov_pct": 90.0,
+          "norm_width_pct": 79.75991009228285,
+          "winkler90_pct": 82.77797822271914
+        },
+        "Direct_Inverse_GPR": {
+          "nrmse": 1.1842992904377234,
+          "mape_pct": 14.104825932001674,
+          "cov_pct": 85.0,
+          "norm_width_pct": 78.63146031764767,
+          "winkler90_pct": 131.72061791267961
+        },
+        "Direct_Inverse_CatBoost": {
+          "nrmse": 1.1472456402655224,
+          "mape_pct": 12.90632307241554,
+          "cov_pct": 85.0,
+          "norm_width_pct": 79.26460192596629,
+          "winkler90_pct": 99.81857610857944
+        },
+        "Direct_Inverse_LightGBM": {
+          "nrmse": 1.0727787295684328,
+          "mape_pct": 12.543430676318795,
+          "cov_pct": 90.0,
+          "norm_width_pct": 77.9046033518104,
+          "winkler90_pct": 82.05881546538063
+        },
+        "Direct_Inverse_MLP": {
+          "nrmse": 1.4044055357678666,
+          "mape_pct": 16.00024831874004,
+          "cov_pct": 95.0,
+          "norm_width_pct": 88.01795118197695,
+          "winkler90_pct": 96.23688526471513
+        }
+      }
+    },
+    "Space_TPS_BondlineTemp": {
+      "n02": {
+        "BW_PLE_INVERSE_ID_PRISM": {
+          "nrmse": 0.024091546985584446,
+          "mape_pct": 0.4745120081841849,
+          "cov_pct": 90.0,
+          "norm_width_pct": 2.3602800179193784,
+          "winkler90_pct": 2.7029102490051526
+        },
+        "Abl_NoConformal_Inv": {
+          "nrmse": 0.024091546985584446,
+          "mape_pct": 0.4745120081841849,
+          "cov_pct": 85.0,
+          "norm_width_pct": 2.2415084647388004,
+          "winkler90_pct": 2.6956314854337275
+        },
+        "Abl_NoPhysicsAnchor_Inv": {
+          "nrmse": 0.028674494432131457,
+          "mape_pct": 0.5367000574225076,
+          "cov_pct": 85.0,
+          "norm_width_pct": 2.756578059413217,
+          "winkler90_pct": 3.12700447478256
+        },
+        "Coarse_Physics_GN": {
+          "nrmse": 1.175364969056851,
+          "mape_pct": 26.66783667187086,
+          "cov_pct": 90.0,
+          "norm_width_pct": 62.37963515402735,
+          "winkler90_pct": 65.69338664417789
+        },
+        "Direct_Inverse_GPR": {
+          "nrmse": 0.08502272409098464,
+          "mape_pct": 1.8529509351067028,
+          "cov_pct": 100.0,
+          "norm_width_pct": 10.453326248371539,
+          "winkler90_pct": 10.453326248371539
+        },
+        "Direct_Inverse_CatBoost": {
+          "nrmse": 0.0950577988299243,
+          "mape_pct": 1.8752934849786025,
+          "cov_pct": 100.0,
+          "norm_width_pct": 12.003296814736723,
+          "winkler90_pct": 12.003296814736723
+        },
+        "Direct_Inverse_LightGBM": {
+          "nrmse": 0.10387565836466539,
+          "mape_pct": 1.9997181288486119,
+          "cov_pct": 90.0,
+          "norm_width_pct": 8.863114860967691,
+          "winkler90_pct": 10.58846937539558
+        },
+        "Direct_Inverse_MLP": {
+          "nrmse": 0.3718556177431664,
+          "mape_pct": 8.333173787420808,
+          "cov_pct": 100.0,
+          "norm_width_pct": 38.50594849583712,
+          "winkler90_pct": 38.50594849583712
+        }
+      },
+      "n05": {
+        "BW_PLE_INVERSE_ID_PRISM": {
+          "nrmse": 0.06969065791986032,
+          "mape_pct": 1.1499196913281786,
+          "cov_pct": 100.0,
+          "norm_width_pct": 6.140879501206721,
+          "winkler90_pct": 6.140879501206721
+        },
+        "Abl_NoConformal_Inv": {
+          "nrmse": 0.06969065791986032,
+          "mape_pct": 1.1499196913281786,
+          "cov_pct": 90.0,
+          "norm_width_pct": 5.0053048198911565,
+          "winkler90_pct": 5.329277727907522
+        },
+        "Abl_NoPhysicsAnchor_Inv": {
+          "nrmse": 0.06808669412286622,
+          "mape_pct": 1.0639050856769656,
+          "cov_pct": 95.0,
+          "norm_width_pct": 6.460808306150348,
+          "winkler90_pct": 6.91530117713296
+        },
+        "Coarse_Physics_GN": {
+          "nrmse": 1.2042568092658372,
+          "mape_pct": 27.166573450313823,
+          "cov_pct": 85.0,
+          "norm_width_pct": 61.72823636170004,
+          "winkler90_pct": 65.27485605812205
+        },
+        "Direct_Inverse_GPR": {
+          "nrmse": 0.09836519014984127,
+          "mape_pct": 2.020706969096449,
+          "cov_pct": 95.0,
+          "norm_width_pct": 10.31652591825886,
+          "winkler90_pct": 11.237155407511409
+        },
+        "Direct_Inverse_CatBoost": {
+          "nrmse": 0.12391597922948261,
+          "mape_pct": 2.418571775485371,
+          "cov_pct": 90.0,
+          "norm_width_pct": 13.118719358594003,
+          "winkler90_pct": 14.554608839331987
+        },
+        "Direct_Inverse_LightGBM": {
+          "nrmse": 0.08928863987792253,
+          "mape_pct": 1.8098970258805243,
+          "cov_pct": 100.0,
+          "norm_width_pct": 11.443361530441225,
+          "winkler90_pct": 11.443361530441225
+        },
+        "Direct_Inverse_MLP": {
+          "nrmse": 0.4007216718068844,
+          "mape_pct": 8.863064491685337,
+          "cov_pct": 100.0,
+          "norm_width_pct": 41.91905545014449,
+          "winkler90_pct": 41.91905545014449
+        }
+      }
+    },
+    "Geo_Slope_FactorOfSafety": {
+      "n02": {
+        "BW_PLE_INVERSE_ID_PRISM": {
+          "nrmse": 0.08925206490478188,
+          "mape_pct": 2.7015874073701114,
+          "cov_pct": 100.0,
+          "norm_width_pct": 12.808262919432606,
+          "winkler90_pct": 12.808262919432606
+        },
+        "Abl_NoConformal_Inv": {
+          "nrmse": 0.08925206490478188,
+          "mape_pct": 2.7015874073701114,
+          "cov_pct": 100.0,
+          "norm_width_pct": 11.944815864104566,
+          "winkler90_pct": 11.944815864104566
+        },
+        "Abl_NoPhysicsAnchor_Inv": {
+          "nrmse": 0.09096256767635483,
+          "mape_pct": 3.0115830675351396,
+          "cov_pct": 100.0,
+          "norm_width_pct": 11.025086955761584,
+          "winkler90_pct": 11.025086955761584
+        },
+        "Coarse_Physics_GN": {
+          "nrmse": 2.1974057206371067,
+          "mape_pct": 67.66112729169164,
+          "cov_pct": 85.0,
+          "norm_width_pct": 79.24273420055657,
+          "winkler90_pct": 90.80924645578506
+        },
+        "Direct_Inverse_GPR": {
+          "nrmse": 0.1236419584048824,
+          "mape_pct": 5.030556707754584,
+          "cov_pct": 100.0,
+          "norm_width_pct": 19.755377524424624,
+          "winkler90_pct": 19.755377524424624
+        },
+        "Direct_Inverse_CatBoost": {
+          "nrmse": 0.3666922668179632,
+          "mape_pct": 14.438404246826957,
+          "cov_pct": 95.0,
+          "norm_width_pct": 35.10414847815759,
+          "winkler90_pct": 36.94270314651914
+        },
+        "Direct_Inverse_LightGBM": {
+          "nrmse": 0.41234790800460486,
+          "mape_pct": 14.573791936439282,
+          "cov_pct": 80.0,
+          "norm_width_pct": 32.137409646073664,
+          "winkler90_pct": 45.32281832144801
+        },
+        "Direct_Inverse_MLP": {
+          "nrmse": 1.4315242249013242,
+          "mape_pct": 56.818463863641064,
+          "cov_pct": 90.0,
+          "norm_width_pct": 71.06394797205027,
+          "winkler90_pct": 147.93706791571046
+        }
+      },
+      "n05": {
+        "BW_PLE_INVERSE_ID_PRISM": {
+          "nrmse": 0.3215439305304284,
+          "mape_pct": 11.101614025093232,
+          "cov_pct": 75.0,
+          "norm_width_pct": 15.974618675153323,
+          "winkler90_pct": 42.71750676369841
+        },
+        "Abl_NoConformal_Inv": {
+          "nrmse": 0.3215439305304284,
+          "mape_pct": 11.101614025093232,
+          "cov_pct": 90.0,
+          "norm_width_pct": 23.236108431176596,
+          "winkler90_pct": 35.68276760002406
+        },
+        "Abl_NoPhysicsAnchor_Inv": {
+          "nrmse": 0.3241188595733247,
+          "mape_pct": 11.323405779905835,
+          "cov_pct": 75.0,
+          "norm_width_pct": 18.802335381136963,
+          "winkler90_pct": 38.55780725327862
+        },
+        "Coarse_Physics_GN": {
+          "nrmse": 2.1840585600138245,
+          "mape_pct": 67.40810185923867,
+          "cov_pct": 85.0,
+          "norm_width_pct": 76.6444730061487,
+          "winkler90_pct": 97.54625122221515
+        },
+        "Direct_Inverse_GPR": {
+          "nrmse": 0.35494090731877337,
+          "mape_pct": 13.553538014637132,
+          "cov_pct": 95.0,
+          "norm_width_pct": 28.314285074119784,
+          "winkler90_pct": 36.962267738881685
+        },
+        "Direct_Inverse_CatBoost": {
+          "nrmse": 0.509402517867577,
+          "mape_pct": 20.6970068461828,
+          "cov_pct": 85.0,
+          "norm_width_pct": 34.54521103477416,
+          "winkler90_pct": 59.21079339392343
+        },
+        "Direct_Inverse_LightGBM": {
+          "nrmse": 0.5448922510147607,
+          "mape_pct": 21.831601503539005,
+          "cov_pct": 80.0,
+          "norm_width_pct": 39.30485759723022,
+          "winkler90_pct": 54.11299977348285
+        },
+        "Direct_Inverse_MLP": {
+          "nrmse": 0.9419656410277075,
+          "mape_pct": 28.96473703908561,
+          "cov_pct": 95.0,
+          "norm_width_pct": 71.159499838644,
+          "winkler90_pct": 85.74925582627033
+        }
+      }
+    },
+    "Robo_Actuator_WindingTemp": {
+      "n02": {
+        "BW_PLE_INVERSE_ID_PRISM": {
+          "nrmse": 0.09928762728752892,
+          "mape_pct": 2.426732011581519,
+          "cov_pct": 90.0,
+          "norm_width_pct": 9.291144939877316,
+          "winkler90_pct": 11.310857611200193
+        },
+        "Abl_NoConformal_Inv": {
+          "nrmse": 0.09928762728752892,
+          "mape_pct": 2.426732011581519,
+          "cov_pct": 90.0,
+          "norm_width_pct": 11.540691126351195,
+          "winkler90_pct": 12.674467480844426
+        },
+        "Abl_NoPhysicsAnchor_Inv": {
+          "nrmse": 0.16375301702918033,
+          "mape_pct": 3.5505432960032635,
+          "cov_pct": 90.0,
+          "norm_width_pct": 14.70497702924069,
+          "winkler90_pct": 16.593759460864106
+        },
+        "Coarse_Physics_GN": {
+          "nrmse": 1.545349622940608,
+          "mape_pct": 41.429764658881886,
+          "cov_pct": 90.0,
+          "norm_width_pct": 58.247412603150316,
+          "winkler90_pct": 94.91579282134242
+        },
+        "Direct_Inverse_GPR": {
+          "nrmse": 0.5862241709695664,
+          "mape_pct": 17.246951826579966,
+          "cov_pct": 95.0,
+          "norm_width_pct": 49.06398025181441,
+          "winkler90_pct": 52.878686732077384
+        },
+        "Direct_Inverse_CatBoost": {
+          "nrmse": 0.5616224798611437,
+          "mape_pct": 16.54869003152866,
+          "cov_pct": 90.0,
+          "norm_width_pct": 38.88814530004389,
+          "winkler90_pct": 57.831765794621795
+        },
+        "Direct_Inverse_LightGBM": {
+          "nrmse": 0.5950063180269131,
+          "mape_pct": 16.540333460484145,
+          "cov_pct": 90.0,
+          "norm_width_pct": 45.51298530257973,
+          "winkler90_pct": 66.09890560629172
+        },
+        "Direct_Inverse_MLP": {
+          "nrmse": 0.6867428489929708,
+          "mape_pct": 19.803766646128548,
+          "cov_pct": 95.0,
+          "norm_width_pct": 59.848658925045605,
+          "winkler90_pct": 64.76161723573081
+        }
+      },
+      "n05": {
+        "BW_PLE_INVERSE_ID_PRISM": {
+          "nrmse": 0.3709052714012332,
+          "mape_pct": 8.489349229334316,
+          "cov_pct": 95.0,
+          "norm_width_pct": 27.754937301408322,
+          "winkler90_pct": 32.01729988226635
+        },
+        "Abl_NoConformal_Inv": {
+          "nrmse": 0.3709052714012332,
+          "mape_pct": 8.489349229334316,
+          "cov_pct": 90.0,
+          "norm_width_pct": 23.43867905769381,
+          "winkler90_pct": 30.022584164930205
+        },
+        "Abl_NoPhysicsAnchor_Inv": {
+          "nrmse": 0.40918146099640795,
+          "mape_pct": 9.10657799203664,
+          "cov_pct": 95.0,
+          "norm_width_pct": 37.60922256471445,
+          "winkler90_pct": 40.32232490258692
+        },
+        "Coarse_Physics_GN": {
+          "nrmse": 1.5029426112990676,
+          "mape_pct": 40.27071095505262,
+          "cov_pct": 90.0,
+          "norm_width_pct": 64.0119100653348,
+          "winkler90_pct": 93.79637225414768
+        },
+        "Direct_Inverse_GPR": {
+          "nrmse": 0.6763881653979286,
+          "mape_pct": 19.88717987627526,
+          "cov_pct": 90.0,
+          "norm_width_pct": 58.14845037722656,
+          "winkler90_pct": 61.83535032417164
+        },
+        "Direct_Inverse_CatBoost": {
+          "nrmse": 0.7232560229022731,
+          "mape_pct": 21.10753894156913,
+          "cov_pct": 90.0,
+          "norm_width_pct": 63.205860619648725,
+          "winkler90_pct": 69.85193023338111
+        },
+        "Direct_Inverse_LightGBM": {
+          "nrmse": 0.6175585065626986,
+          "mape_pct": 19.270264568848848,
+          "cov_pct": 90.0,
+          "norm_width_pct": 49.4423416674106,
+          "winkler90_pct": 59.52555741635368
+        },
+        "Direct_Inverse_MLP": {
+          "nrmse": 0.775305366948911,
+          "mape_pct": 22.7903215810511,
+          "cov_pct": 85.0,
+          "norm_width_pct": 63.01520702610062,
+          "winkler90_pct": 72.66216870595863
+        }
+      }
+    },
+    "Mat_Fatigue_CrackLife": {
+      "n02": {
+        "BW_PLE_INVERSE_ID_PRISM": {
+          "nrmse": 0.29770359169397614,
+          "mape_pct": 3.8271544115359983,
+          "cov_pct": 95.0,
+          "norm_width_pct": 32.175839613596565,
+          "winkler90_pct": 39.27628078562183
+        },
+        "Abl_NoConformal_Inv": {
+          "nrmse": 0.29770359169397614,
+          "mape_pct": 3.8271544115359983,
+          "cov_pct": 85.0,
+          "norm_width_pct": 19.956994944382526,
+          "winkler90_pct": 33.36663514832925
+        },
+        "Abl_NoPhysicsAnchor_Inv": {
+          "nrmse": 0.3237669898403167,
+          "mape_pct": 4.540566894795842,
+          "cov_pct": 80.0,
+          "norm_width_pct": 30.955408774361043,
+          "winkler90_pct": 44.92009373721693
+        },
+        "Coarse_Physics_GN": {
+          "nrmse": 1.8794002950089344,
+          "mape_pct": 33.6596345873865,
+          "cov_pct": 100.0,
+          "norm_width_pct": 90.97803656149036,
+          "winkler90_pct": 90.97803656149036
+        },
+        "Direct_Inverse_GPR": {
+          "nrmse": 0.8099691567083648,
+          "mape_pct": 12.513619673694551,
+          "cov_pct": 100.0,
+          "norm_width_pct": 57.42231795456216,
+          "winkler90_pct": 57.42231795456216
+        },
+        "Direct_Inverse_CatBoost": {
+          "nrmse": 1.0237341666672939,
+          "mape_pct": 14.90318626661563,
+          "cov_pct": 90.0,
+          "norm_width_pct": 88.49790020763584,
+          "winkler90_pct": 101.42895756398099
+        },
+        "Direct_Inverse_LightGBM": {
+          "nrmse": 1.0386493211657224,
+          "mape_pct": 14.753430496326342,
+          "cov_pct": 90.0,
+          "norm_width_pct": 88.27909366914731,
+          "winkler90_pct": 100.54166115145642
+        },
+        "Direct_Inverse_MLP": {
+          "nrmse": 1.0519168712152362,
+          "mape_pct": 16.467679300826514,
+          "cov_pct": 90.0,
+          "norm_width_pct": 86.8754434425489,
+          "winkler90_pct": 113.66729873962478
+        }
+      },
+      "n05": {
+        "BW_PLE_INVERSE_ID_PRISM": {
+          "nrmse": 0.6126477621925012,
+          "mape_pct": 8.109816650110613,
+          "cov_pct": 85.0,
+          "norm_width_pct": 54.80741760055958,
+          "winkler90_pct": 73.5031569888055
+        },
+        "Abl_NoConformal_Inv": {
+          "nrmse": 0.6126477621925012,
+          "mape_pct": 8.109816650110613,
+          "cov_pct": 85.0,
+          "norm_width_pct": 42.147494061406505,
+          "winkler90_pct": 76.3872023466822
+        },
+        "Abl_NoPhysicsAnchor_Inv": {
+          "nrmse": 0.6915039212262737,
+          "mape_pct": 9.909464337364234,
+          "cov_pct": 95.0,
+          "norm_width_pct": 71.98535633345833,
+          "winkler90_pct": 72.20160958303137
+        },
+        "Coarse_Physics_GN": {
+          "nrmse": 1.8790625590566088,
+          "mape_pct": 33.65190907044258,
+          "cov_pct": 100.0,
+          "norm_width_pct": 90.53385147001623,
+          "winkler90_pct": 90.53385147001623
+        },
+        "Direct_Inverse_GPR": {
+          "nrmse": 0.8010286465018688,
+          "mape_pct": 13.07743760929007,
+          "cov_pct": 90.0,
+          "norm_width_pct": 73.71302866973308,
+          "winkler90_pct": 78.32989394508493
+        },
+        "Direct_Inverse_CatBoost": {
+          "nrmse": 1.0510700210945934,
+          "mape_pct": 15.653904139283032,
+          "cov_pct": 90.0,
+          "norm_width_pct": 86.96584600842655,
+          "winkler90_pct": 106.56681315438841
+        },
+        "Direct_Inverse_LightGBM": {
+          "nrmse": 1.0609190120147367,
+          "mape_pct": 15.650250360842636,
+          "cov_pct": 90.0,
+          "norm_width_pct": 85.12335254707416,
+          "winkler90_pct": 105.95536367040019
+        },
+        "Direct_Inverse_MLP": {
+          "nrmse": 1.0586280057715907,
+          "mape_pct": 16.514194566309442,
+          "cov_pct": 90.0,
+          "norm_width_pct": 83.47459231441924,
+          "winkler90_pct": 115.64656919818421
+        }
+      }
+    },
+    "AcoustOpt_Bragg_Isolation": {
+      "n02": {
+        "BW_PLE_INVERSE_ID_PRISM": {
+          "nrmse": 0.056355463939937435,
+          "mape_pct": 0.25442128412966386,
+          "cov_pct": 100.0,
+          "norm_width_pct": 5.923305747443513,
+          "winkler90_pct": 5.923305747443513
+        },
+        "Abl_NoConformal_Inv": {
+          "nrmse": 0.056355463939937435,
+          "mape_pct": 0.25442128412966386,
+          "cov_pct": 100.0,
+          "norm_width_pct": 6.106749869234313,
+          "winkler90_pct": 6.106749869234313
+        },
+        "Abl_NoPhysicsAnchor_Inv": {
+          "nrmse": 0.16477428769758928,
+          "mape_pct": 0.6852397574014036,
+          "cov_pct": 70.0,
+          "norm_width_pct": 9.884827930349301,
+          "winkler90_pct": 21.463676112028054
+        },
+        "Coarse_Physics_GN": {
+          "nrmse": 0.39539539266424206,
+          "mape_pct": 1.8542126052303871,
+          "cov_pct": 85.0,
+          "norm_width_pct": 21.259146775416955,
+          "winkler90_pct": 22.86505541134299
+        },
+        "Direct_Inverse_GPR": {
+          "nrmse": 0.15508433052390128,
+          "mape_pct": 0.6334991488426214,
+          "cov_pct": 95.0,
+          "norm_width_pct": 14.87675380095633,
+          "winkler90_pct": 16.907580884742508
+        },
+        "Direct_Inverse_CatBoost": {
+          "nrmse": 0.5361753401097633,
+          "mape_pct": 2.0626180133776026,
+          "cov_pct": 80.0,
+          "norm_width_pct": 36.1733482456584,
+          "winkler90_pct": 62.706329134359464
+        },
+        "Direct_Inverse_LightGBM": {
+          "nrmse": 0.6282205274148867,
+          "mape_pct": 2.4264199005616067,
+          "cov_pct": 75.0,
+          "norm_width_pct": 40.36076119385828,
+          "winkler90_pct": 79.15792518649812
+        },
+        "Direct_Inverse_MLP": {
+          "nrmse": 1.531488916125805,
+          "mape_pct": 6.426341640463,
+          "cov_pct": 90.0,
+          "norm_width_pct": 83.69326397859858,
+          "winkler90_pct": 111.53142798811726
+        }
+      },
+      "n05": {
+        "BW_PLE_INVERSE_ID_PRISM": {
+          "nrmse": 0.16237826555391383,
+          "mape_pct": 0.6929287076567198,
+          "cov_pct": 90.0,
+          "norm_width_pct": 12.574081998448053,
+          "winkler90_pct": 16.674036130926144
+        },
+        "Abl_NoConformal_Inv": {
+          "nrmse": 0.16237826555391383,
+          "mape_pct": 0.6929287076567198,
+          "cov_pct": 90.0,
+          "norm_width_pct": 14.080428625252878,
+          "winkler90_pct": 16.983521073316084
+        },
+        "Abl_NoPhysicsAnchor_Inv": {
+          "nrmse": 0.17031376272152338,
+          "mape_pct": 0.7112058879391912,
+          "cov_pct": 85.0,
+          "norm_width_pct": 14.852360530247905,
+          "winkler90_pct": 16.340475656894842
+        },
+        "Coarse_Physics_GN": {
+          "nrmse": 0.424996613024244,
+          "mape_pct": 1.851265928800975,
+          "cov_pct": 75.0,
+          "norm_width_pct": 24.654270812994163,
+          "winkler90_pct": 37.483175837215484
+        },
+        "Direct_Inverse_GPR": {
+          "nrmse": 0.2151860448806512,
+          "mape_pct": 0.9105381438663231,
+          "cov_pct": 95.0,
+          "norm_width_pct": 18.37403178208062,
+          "winkler90_pct": 21.04496438788582
+        },
+        "Direct_Inverse_CatBoost": {
+          "nrmse": 0.5672129354390978,
+          "mape_pct": 2.238242110444641,
+          "cov_pct": 80.0,
+          "norm_width_pct": 40.33222460964535,
+          "winkler90_pct": 67.23187785209494
+        },
+        "Direct_Inverse_LightGBM": {
+          "nrmse": 0.5403222206650297,
+          "mape_pct": 2.075633857170963,
+          "cov_pct": 75.0,
+          "norm_width_pct": 44.937452493394595,
+          "winkler90_pct": 60.35500657213772
+        },
+        "Direct_Inverse_MLP": {
+          "nrmse": 0.9259912780105063,
+          "mape_pct": 3.9183663537335702,
+          "cov_pct": 95.0,
+          "norm_width_pct": 64.8053052786355,
+          "winkler90_pct": 77.57759841724874
+        }
+      }
+    },
+    "Echem_PEM_FuelCellVoltage": {
+      "n02": {
+        "BW_PLE_INVERSE_ID_PRISM": {
+          "nrmse": 0.24515197813720652,
+          "mape_pct": 5.711687203975996,
+          "cov_pct": 95.0,
+          "norm_width_pct": 19.37376743199843,
+          "winkler90_pct": 19.483095341344125
+        },
+        "Abl_NoConformal_Inv": {
+          "nrmse": 0.24515197813720652,
+          "mape_pct": 5.711687203975996,
+          "cov_pct": 95.0,
+          "norm_width_pct": 17.676123961950687,
+          "winkler90_pct": 18.370687209157506
+        },
+        "Abl_NoPhysicsAnchor_Inv": {
+          "nrmse": 0.2517375226512589,
+          "mape_pct": 5.8766949435917555,
+          "cov_pct": 95.0,
+          "norm_width_pct": 23.633010095640895,
+          "winkler90_pct": 24.936061563105874
+        },
+        "Coarse_Physics_GN": {
+          "nrmse": 0.6327057635377705,
+          "mape_pct": 18.694141437086127,
+          "cov_pct": 100.0,
+          "norm_width_pct": 52.6619309316584,
+          "winkler90_pct": 52.6619309316584
+        },
+        "Direct_Inverse_GPR": {
+          "nrmse": 0.29554270225242907,
+          "mape_pct": 9.00695632856605,
+          "cov_pct": 100.0,
+          "norm_width_pct": 37.771505911069546,
+          "winkler90_pct": 37.771505911069546
+        },
+        "Direct_Inverse_CatBoost": {
+          "nrmse": 0.7676623773196145,
+          "mape_pct": 23.7262218753729,
+          "cov_pct": 90.0,
+          "norm_width_pct": 62.13077416702284,
+          "winkler90_pct": 66.55395837913365
+        },
+        "Direct_Inverse_LightGBM": {
+          "nrmse": 0.8033559809454596,
+          "mape_pct": 24.263520052575878,
+          "cov_pct": 95.0,
+          "norm_width_pct": 68.65761267129507,
+          "winkler90_pct": 69.60587037966641
+        },
+        "Direct_Inverse_MLP": {
+          "nrmse": 0.5067007570803028,
+          "mape_pct": 14.721014036318152,
+          "cov_pct": 100.0,
+          "norm_width_pct": 56.032595683534794,
+          "winkler90_pct": 56.032595683534794
+        }
+      },
+      "n05": {
+        "BW_PLE_INVERSE_ID_PRISM": {
+          "nrmse": 0.4635400700628325,
+          "mape_pct": 10.699047961025073,
+          "cov_pct": 100.0,
+          "norm_width_pct": 55.30821833810313,
+          "winkler90_pct": 55.30821833810313
+        },
+        "Abl_NoConformal_Inv": {
+          "nrmse": 0.4635400700628325,
+          "mape_pct": 10.699047961025073,
+          "cov_pct": 95.0,
+          "norm_width_pct": 38.92542110893563,
+          "winkler90_pct": 40.851164743022174
+        },
+        "Abl_NoPhysicsAnchor_Inv": {
+          "nrmse": 0.508628433051229,
+          "mape_pct": 11.732070869052977,
+          "cov_pct": 100.0,
+          "norm_width_pct": 58.115759408425596,
+          "winkler90_pct": 58.115759408425596
+        },
+        "Coarse_Physics_GN": {
+          "nrmse": 0.810255251110054,
+          "mape_pct": 22.51502320167622,
+          "cov_pct": 100.0,
+          "norm_width_pct": 67.48631566299072,
+          "winkler90_pct": 67.48631566299072
+        },
+        "Direct_Inverse_GPR": {
+          "nrmse": 0.5637203861945574,
+          "mape_pct": 17.23151697312289,
+          "cov_pct": 100.0,
+          "norm_width_pct": 61.025709756485625,
+          "winkler90_pct": 61.025709756485625
+        },
+        "Direct_Inverse_CatBoost": {
+          "nrmse": 0.8107941433241039,
+          "mape_pct": 25.738397589752925,
+          "cov_pct": 100.0,
+          "norm_width_pct": 77.68160667104016,
+          "winkler90_pct": 77.68160667104016
+        },
+        "Direct_Inverse_LightGBM": {
+          "nrmse": 0.8100618835765954,
+          "mape_pct": 24.51264071822595,
+          "cov_pct": 100.0,
+          "norm_width_pct": 74.22229356346719,
+          "winkler90_pct": 74.22229356346719
+        },
+        "Direct_Inverse_MLP": {
+          "nrmse": 0.8757383566032382,
+          "mape_pct": 26.15190122037908,
+          "cov_pct": 100.0,
+          "norm_width_pct": 82.43527013193153,
+          "winkler90_pct": 82.43527013193153
+        }
+      }
+    },
+    "Therm_PinFin_JunctionTemp": {
+      "n02": {
+        "BW_PLE_INVERSE_ID_PRISM": {
+          "nrmse": 0.17215331187723762,
+          "mape_pct": 4.331957271334223,
+          "cov_pct": 85.0,
+          "norm_width_pct": 11.458695538218144,
+          "winkler90_pct": 15.804093165923017
+        },
+        "Abl_NoConformal_Inv": {
+          "nrmse": 0.17215331187723762,
+          "mape_pct": 4.331957271334223,
+          "cov_pct": 85.0,
+          "norm_width_pct": 11.665270743408582,
+          "winkler90_pct": 15.7584828276155
+        },
+        "Abl_NoPhysicsAnchor_Inv": {
+          "nrmse": 0.18197171103001064,
+          "mape_pct": 4.455654109734372,
+          "cov_pct": 95.0,
+          "norm_width_pct": 16.798091252819912,
+          "winkler90_pct": 20.169351871920355
+        },
+        "Coarse_Physics_GN": {
+          "nrmse": 0.3809040269940316,
+          "mape_pct": 12.327172278334524,
+          "cov_pct": 90.0,
+          "norm_width_pct": 28.515545169159807,
+          "winkler90_pct": 29.61343354473678
+        },
+        "Direct_Inverse_GPR": {
+          "nrmse": 0.3385477731767762,
+          "mape_pct": 10.316278814398979,
+          "cov_pct": 90.0,
+          "norm_width_pct": 26.87622594085765,
+          "winkler90_pct": 36.870543620190624
+        },
+        "Direct_Inverse_CatBoost": {
+          "nrmse": 0.7362010990827796,
+          "mape_pct": 26.14465269494358,
+          "cov_pct": 85.0,
+          "norm_width_pct": 55.24760030854258,
+          "winkler90_pct": 74.07540711729155
+        },
+        "Direct_Inverse_LightGBM": {
+          "nrmse": 0.7844304482491655,
+          "mape_pct": 25.214022934543745,
+          "cov_pct": 80.0,
+          "norm_width_pct": 46.39788423932626,
+          "winkler90_pct": 95.35972445746556
+        },
+        "Direct_Inverse_MLP": {
+          "nrmse": 0.5842447050304875,
+          "mape_pct": 17.435356382308605,
+          "cov_pct": 80.0,
+          "norm_width_pct": 31.3624235576607,
+          "winkler90_pct": 75.09845612088488
+        }
+      },
+      "n05": {
+        "BW_PLE_INVERSE_ID_PRISM": {
+          "nrmse": 0.21713956894197406,
+          "mape_pct": 6.018870902343056,
+          "cov_pct": 95.0,
+          "norm_width_pct": 31.63038165593645,
+          "winkler90_pct": 31.899741339977645
+        },
+        "Abl_NoConformal_Inv": {
+          "nrmse": 0.21713956894197406,
+          "mape_pct": 6.018870902343056,
+          "cov_pct": 95.0,
+          "norm_width_pct": 26.615048001815772,
+          "winkler90_pct": 27.75099497391865
+        },
+        "Abl_NoPhysicsAnchor_Inv": {
+          "nrmse": 0.24108878319201227,
+          "mape_pct": 6.11406983221273,
+          "cov_pct": 100.0,
+          "norm_width_pct": 37.424127352992464,
+          "winkler90_pct": 37.424127352992464
+        },
+        "Coarse_Physics_GN": {
+          "nrmse": 0.37788438273281755,
+          "mape_pct": 11.961789443657038,
+          "cov_pct": 95.0,
+          "norm_width_pct": 28.22312114241049,
+          "winkler90_pct": 28.91409012252063
+        },
+        "Direct_Inverse_GPR": {
+          "nrmse": 0.4419857188712609,
+          "mape_pct": 15.783575517700003,
+          "cov_pct": 90.0,
+          "norm_width_pct": 28.012249308604638,
+          "winkler90_pct": 39.500940977527904
+        },
+        "Direct_Inverse_CatBoost": {
+          "nrmse": 0.7993397782216173,
+          "mape_pct": 26.435071441929892,
+          "cov_pct": 85.0,
+          "norm_width_pct": 54.81360276977778,
+          "winkler90_pct": 92.82401083788837
+        },
+        "Direct_Inverse_LightGBM": {
+          "nrmse": 0.7990913254059854,
+          "mape_pct": 26.646600205443182,
+          "cov_pct": 80.0,
+          "norm_width_pct": 55.47216248030294,
+          "winkler90_pct": 87.67822955925641
+        },
+        "Direct_Inverse_MLP": {
+          "nrmse": 0.7514295669260223,
+          "mape_pct": 22.690901702548718,
+          "cov_pct": 80.0,
+          "norm_width_pct": 44.247374158505146,
+          "winkler90_pct": 93.32995220225314
+        }
+      }
+    }
+  },
+  "wilcoxon_480_two_sided": {
+    "Abl_NoConformal_Inv": {
+      "p_rel_err": 1.0,
+      "prism_better_err": false,
+      "p_norm_width": 8.47912835905963e-26,
+      "prism_better_width": false,
+      "p_winkler90": 1.1826751047415499e-08,
+      "prism_better_winkler": true
+    },
+    "Abl_NoPhysicsAnchor_Inv": {
+      "p_rel_err": 3.495992512327224e-10,
+      "prism_better_err": true,
+      "p_norm_width": 6.46170456001235e-16,
+      "prism_better_width": true,
+      "p_winkler90": 7.384360156200714e-13,
+      "prism_better_winkler": true
+    },
+    "Coarse_Physics_GN": {
+      "p_rel_err": 9.354042492764074e-63,
+      "prism_better_err": true,
+      "p_norm_width": 1.2088322454299442e-68,
+      "prism_better_width": true,
+      "p_winkler90": 2.781104202916265e-54,
+      "prism_better_winkler": true
+    },
+    "Direct_Inverse_GPR": {
+      "p_rel_err": 1.5064592397252582e-26,
+      "prism_better_err": true,
+      "p_norm_width": 1.643769268584071e-42,
+      "prism_better_width": true,
+      "p_winkler90": 7.003861846477018e-30,
+      "prism_better_winkler": true
+    },
+    "Direct_Inverse_CatBoost": {
+      "p_rel_err": 1.745386724695299e-37,
+      "prism_better_err": true,
+      "p_norm_width": 4.536629638036477e-72,
+      "prism_better_width": true,
+      "p_winkler90": 8.259457382978887e-58,
+      "prism_better_winkler": true
+    },
+    "Direct_Inverse_LightGBM": {
+      "p_rel_err": 2.3541147107546562e-35,
+      "prism_better_err": true,
+      "p_norm_width": 4.919467401262681e-71,
+      "prism_better_width": true,
+      "p_winkler90": 1.7897481861174312e-56,
+      "prism_better_winkler": true
+    },
+    "Direct_Inverse_MLP": {
+      "p_rel_err": 2.597197747190792e-43,
+      "prism_better_err": true,
+      "p_norm_width": 4.640285458681075e-71,
+      "prism_better_width": true,
+      "p_winkler90": 7.551969261575623e-59,
+      "prism_better_winkler": true
+    }
+  },
+  "learned_stack_weights": {
+    "Struct_Buckling_BoxBeam": {
+      "ARD-GPR": 0.9999999999999999,
+      "Iso-GPR": 8.326672684688674e-17,
+      "LightGBM": 0.0,
+      "CatBoost": 0.0,
+      "Ridge": 9.35522744389422e-18,
+      "Const-Prior": 2.2960354022480084e-17
+    },
+    "Aero_Fanno_StagLoss": {
+      "ARD-GPR": 0.7901090688317403,
+      "Iso-GPR": 0.06601339388864938,
+      "LightGBM": 8.399201419832558e-18,
+      "CatBoost": 0.0,
+      "Ridge": 0.1438775372796104,
+      "Const-Prior": 8.41960491303826e-18
+    },
+    "Chem_CSTR_ExothermicHotspot": {
+      "ARD-GPR": 0.996202497939294,
+      "Iso-GPR": 3.8053433818879773e-17,
+      "LightGBM": 0.0037975020607060104,
+      "CatBoost": 0.0,
+      "Ridge": 0.0,
+      "Const-Prior": 0.0
+    },
+    "EM_Waveguide_StopbandAtten": {
+      "ARD-GPR": 0.5768523369103326,
+      "Iso-GPR": 0.15428752553580652,
+      "LightGBM": 0.0,
+      "CatBoost": 0.26030589455284997,
+      "Ridge": 1.983198605820386e-18,
+      "Const-Prior": 0.008554243001011153
+    },
+    "Nuclear_Slab_PowerPeaking": {
+      "ARD-GPR": 0.9633953142320234,
+      "Iso-GPR": 0.01609901987996118,
+      "LightGBM": 0.020505665888015428,
+      "CatBoost": 1.2224688051219206e-17,
+      "Ridge": 5.818535535732659e-19,
+      "Const-Prior": 0.0
+    },
+    "Space_TPS_BondlineTemp": {
+      "ARD-GPR": 0.8708008156401635,
+      "Iso-GPR": 0.1203070684673217,
+      "LightGBM": 0.0,
+      "CatBoost": 8.211585657041499e-18,
+      "Ridge": 0.008892115892514837,
+      "Const-Prior": 0.0
+    },
+    "Geo_Slope_FactorOfSafety": {
+      "ARD-GPR": 1.0,
+      "Iso-GPR": 5.551115123125783e-17,
+      "LightGBM": 1.1609872348519571e-18,
+      "CatBoost": 8.642077715393317e-18,
+      "Ridge": 9.593094102726305e-18,
+      "Const-Prior": 0.0
+    },
+    "Robo_Actuator_WindingTemp": {
+      "ARD-GPR": 0.09928446733280102,
+      "Iso-GPR": 0.900715532667199,
+      "LightGBM": 0.0,
+      "CatBoost": 0.0,
+      "Ridge": 2.720654060989643e-18,
+      "Const-Prior": 0.0
+    },
+    "Mat_Fatigue_CrackLife": {
+      "ARD-GPR": 0.4717910211717064,
+      "Iso-GPR": 0.5282089788282937,
+      "LightGBM": 0.0,
+      "CatBoost": 0.0,
+      "Ridge": 0.0,
+      "Const-Prior": 5.252088950527412e-19
+    },
+    "AcoustOpt_Bragg_Isolation": {
+      "ARD-GPR": 0.402211945295506,
+      "Iso-GPR": 0.597788054704494,
+      "LightGBM": 0.0,
+      "CatBoost": 2.6227652469169198e-18,
+      "Ridge": 2.221006228453864e-17,
+      "Const-Prior": 0.0
+    },
+    "Echem_PEM_FuelCellVoltage": {
+      "ARD-GPR": 1.0,
+      "Iso-GPR": 0.0,
+      "LightGBM": 0.0,
+      "CatBoost": 6.407900218232966e-18,
+      "Ridge": 9.865194490930832e-18,
+      "Const-Prior": 2.995546065021399e-17
+    },
+    "Therm_PinFin_JunctionTemp": {
+      "ARD-GPR": 1.0,
+      "Iso-GPR": 0.0,
+      "LightGBM": 0.0,
+      "CatBoost": 0.0,
+      "Ridge": 0.0,
+      "Const-Prior": 0.0
+    }
+  }
+}

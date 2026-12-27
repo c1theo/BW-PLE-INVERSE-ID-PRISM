@@ -1,0 +1,166 @@
+{
+  "schema_version": "bw-ple-inverse-id-prism-v1",
+  "master_seed": 20261250,
+  "n_branches": 12,
+  "n_fwd_train": 80,
+  "n_inv_train": 80,
+  "n_cal": 40,
+  "n_test": 20,
+  "m_probes": 4,
+  "noise_levels": [
+    0.02,
+    0.05
+  ],
+  "total_unseen_id_evals_per_model": 480,
+  "branches": {
+    "Struct_Buckling_BoxBeam": {
+      "branch": "Structural",
+      "hidden_param": "t_mm",
+      "hidden_label": "Hidden Corroded Wall Thickness t [mm]",
+      "hidden_bounds": [
+        2.5,
+        9.0
+      ],
+      "n_hf_solves": 640,
+      "max_conservation_err": 1.4147706535303563e-11,
+      "gen_seconds": 0.556914999964647
+    },
+    "Aero_Fanno_StagLoss": {
+      "branch": "Aero/CFD",
+      "hidden_param": "f_fric",
+      "hidden_label": "Hidden Internal Wall Friction f [-]",
+      "hidden_bounds": [
+        0.003,
+        0.009
+      ],
+      "n_hf_solves": 640,
+      "max_conservation_err": 2.4279745181694742e-14,
+      "gen_seconds": 0.12996739998925477
+    },
+    "Chem_CSTR_ExothermicHotspot": {
+      "branch": "Chemical",
+      "hidden_param": "UA_kWK",
+      "hidden_label": "Hidden Fouled Jacket UA [kW/K]",
+      "hidden_bounds": [
+        1.5,
+        6.5
+      ],
+      "n_hf_solves": 640,
+      "max_conservation_err": 8.282100679369784e-13,
+      "gen_seconds": 0.892638600023929
+    },
+    "EM_Waveguide_StopbandAtten": {
+      "branch": "Electromagnetics",
+      "hidden_param": "eps_r",
+      "hidden_label": "Hidden Aged Dielectric eps_r [-]",
+      "hidden_bounds": [
+        2.4,
+        7.2
+      ],
+      "n_hf_solves": 640,
+      "max_conservation_err": 1.7053025658242404e-13,
+      "gen_seconds": 2.6014071999816224
+    },
+    "Nuclear_Slab_PowerPeaking": {
+      "branch": "Nuclear/Plasma",
+      "hidden_param": "zone_rat",
+      "hidden_label": "Hidden Fuel Enrichment Zoning Ratio [-]",
+      "hidden_bounds": [
+        0.85,
+        1.45
+      ],
+      "n_hf_solves": 640,
+      "max_conservation_err": 1.9261320971828793e-10,
+      "gen_seconds": 16.07891899999231
+    },
+    "Space_TPS_BondlineTemp": {
+      "branch": "Aerospace/Space",
+      "hidden_param": "thk_mm",
+      "hidden_label": "Hidden Remaining TPS Thickness [mm]",
+      "hidden_bounds": [
+        12.0,
+        32.0
+      ],
+      "n_hf_solves": 640,
+      "max_conservation_err": 3.8926686495161386e-11,
+      "gen_seconds": 23.06734690000303
+    },
+    "Geo_Slope_FactorOfSafety": {
+      "branch": "Geoseismic",
+      "hidden_param": "r_u",
+      "hidden_label": "Hidden Subsurface Pore Pressure r_u [-]",
+      "hidden_bounds": [
+        0.06,
+        0.38
+      ],
+      "n_hf_solves": 640,
+      "max_conservation_err": 3.846990201479168e-15,
+      "gen_seconds": 0.6170271000009961
+    },
+    "Robo_Actuator_WindingTemp": {
+      "branch": "Robotics/Mechatr",
+      "hidden_param": "h_cool",
+      "hidden_label": "Hidden Degraded Cooling h_cool [W/m^2K]",
+      "hidden_bounds": [
+        24.0,
+        95.0
+      ],
+      "n_hf_solves": 640,
+      "max_conservation_err": 7.786669385811516e-14,
+      "gen_seconds": 0.317111499956809
+    },
+    "Mat_Fatigue_CrackLife": {
+      "branch": "Materials/Fract",
+      "hidden_param": "K_Ic",
+      "hidden_label": "Hidden Degraded Toughness K_Ic [MPa*m^0.5]",
+      "hidden_bounds": [
+        40.0,
+        84.0
+      ],
+      "n_hf_solves": 640,
+      "max_conservation_err": 2.6981723991347752e-09,
+      "gen_seconds": 3.3024090999970213
+    },
+    "AcoustOpt_Bragg_Isolation": {
+      "branch": "Acoustics/Optics",
+      "hidden_param": "n_H0",
+      "hidden_label": "Hidden Coating Refractive Index n_H [-]",
+      "hidden_bounds": [
+        2.05,
+        2.5
+      ],
+      "n_hf_solves": 640,
+      "max_conservation_err": 1.7462298274040222e-10,
+      "gen_seconds": 3.6501476999837905
+    },
+    "Echem_PEM_FuelCellVoltage": {
+      "branch": "Electrochem/Bio",
+      "hidden_param": "Pt_fac",
+      "hidden_label": "Hidden Aged Catalyst Pt Activity [-]",
+      "hidden_bounds": [
+        0.45,
+        1.85
+      ],
+      "n_hf_solves": 640,
+      "max_conservation_err": 1.4096119388284155e-12,
+      "gen_seconds": 6.07123080000747
+    },
+    "Therm_PinFin_JunctionTemp": {
+      "branch": "Thermal/Energy",
+      "hidden_param": "v_air_ms",
+      "hidden_label": "Hidden Degraded Airflow v_air [m/s]",
+      "hidden_bounds": [
+        1.4,
+        7.2
+      ],
+      "n_hf_solves": 640,
+      "max_conservation_err": 4.049905302627079e-13,
+      "gen_seconds": 11.010679700004403
+    }
+  },
+  "dataset_file": "data/ple_inverse_id_12branch_datasets.npz",
+  "dataset_sha256": "f65848d924d4b22e51eee48e56ff7abfded072a6d1274feaf5794990a190a9e8",
+  "dataset_bytes": 582529,
+  "total_dataset_hf_solves": 7680,
+  "total_gen_seconds": 68.35707230004482
+}

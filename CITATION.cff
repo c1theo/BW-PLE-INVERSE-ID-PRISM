@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: If you use BW-PLE-INVERSE-ID-PRISM, please cite this work.
+title: "BW-PLE-INVERSE-ID-PRISM: Multi-Fidelity Physics-Residual Variational Inversion and Mondrian Conformal Credible Sets Across Twelve Conservation-Law Physical Engineering Branches"
+authors:
+  - family-names: Coleman
+    given-names: Theo
+    affiliation: BespokeWorks AI Ltd
+date-released: 2026-12-27
+version: 1.0.0
+license: Apache-2.0
+url: https://github.com/c1theo/BW-PLE-INVERSE-ID-PRISM
